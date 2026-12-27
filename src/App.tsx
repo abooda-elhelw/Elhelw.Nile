@@ -31,7 +31,9 @@ export function App() {
             if (!el) return;
             const vw = Math.min(window.innerWidth || 390, 560);
             const screenH = (window.screen && (window.screen as Screen).availHeight) || 0;
-            const maxH = screenH ? Math.max(560, screenH - 24) : 820;
+            const viewH = window.innerHeight || 0;
+            const fitH = viewH ? Math.min(screenH || viewH, viewH) : screenH;
+            const maxH = fitH ? Math.max(560, fitH - 8) : 820;
             const h = Math.max(560, Math.min(Math.round(vw * 2.15), maxH, 940));
             el.style.setProperty('--nl-w', Math.round(vw) + 'px');
             el.style.setProperty('--nl-h', h + 'px');
